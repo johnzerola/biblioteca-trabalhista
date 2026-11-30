@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Biblioteca Trabalhista</title>
+  <link rel="stylesheet" href="painel.css">
+  <script src="painel.js" defer></script>
+</head>
+<body>
+  <aside>
+    <a class="marca" href="#consulta">Biblioteca<br> Trabalhista</a>
+    <nav aria-label="Navegação da biblioteca">
+      <a href="#consulta">Consultar fontes</a>
+      <a href="#biblioteca">Biblioteca e ingestão</a>
+      <a href="#casos">TRT e TST</a>
+      <a href="#conhecimento">Conhecimento revisado</a>
+      <a href="#minuta">Revisar minuta</a>
+      <a href="#rag">IA e RAG</a>
+    </nav>
+    <a class="repositorio" href="https://github.com/johnzerola/biblioteca-trabalhista">Código no GitHub ↗</a>
+  </aside>
+  <main>
+    <section id="consulta">
+      <h1>Consultar a CLT</h1>
+      <p>Busque por tema ou artigo e abra a redação oficial a partir do resultado.</p>
+      <form class="busca" id="form-busca">
+        <label class="sr" for="termo">Termo de pesquisa</label>
+        <input id="termo" type="search" value="hora noturna" placeholder="Ex.: hora noturna ou art. 73" required>
+        <button>Buscar</button>
+      </form>
+      <div class="atalhos" aria-label="Temas da CLT">
+        <button type="button" data-query="hora noturna">Hora noturna</button>
+        <button type="button" data-query="intervalo intrajornada">Intervalo intrajornada</button>
+        <button type="button" data-query="tempo parcial">Tempo parcial</button>
+      </div>
+      <h2>Resultados</h2>
+      <div id="resultados" aria-live="polite"></div>
+    </section>
+    <section id="biblioteca" hidden>
+      <h1>Biblioteca e ingestão</h1>
+      <p>O acervo de demonstração contém notas da CLT com indicação de artigo e link oficial.</p>
+      <article>
+        <h2>Indexe sua biblioteca no computador</h2>
+        <p>O núcleo local ingere Markdown, TXT e PDF com texto e registra a fonte e a localização de cada trecho.</p>
+        <pre>python biblioteca.py indexar examples
+python biblioteca.py buscar "hora noturna"
+python biblioteca.py status</pre>
+        <a href="https://github.com/johnzerola/biblioteca-trabalhista/blob/main/README.md">Instalação e dependências ↗</a>
+      </article>
+      <article>
+        <h2>PDF digitalizado</h2>
+        <p>Faça OCR em uma cópia, confira a extração e importe o resultado. A busca pode então citar a página do PDF.</p>
+        <a href="https://github.com/docling-project/docling">Docling ↗</a>
+      </article>
+      <article>
+        <h2>Acervo inicial</h2>
+        <ul id="catalogo"></ul>
+      </article>
+    </section>
+    <section id="casos" hidden>
+      <h1>Pesquisa no TRT e no TST</h1>
+      <p>Abra as fontes dos tribunais para localizar decisões, comparar instâncias e conferir o inteiro teor.</p>
+      <div class="grade">
+        <article><h2>TRT da 5ª Região</h2><p>Portal oficial do Tribunal Regional do Trabalho da Bahia.</p><a href="https://www.trt5.jus.br/">Abrir TRT5 ↗</a></article>
+        <article><h2>Tribunal Superior do Trabalho</h2><p>Índice temático de precedentes qualificados e teses do TST.</p><a href="https://www.tst.jus.br/indice-tematico-precedentes-qualificados-tst">Abrir índice do TST ↗</a></article>
+        <article><h2>Publicações oficiais</h2><p>Consulte atos e comunicações no Diário de Justiça Eletrônico Nacional.</p><a href="https://comunica.pje.jus.br/">Abrir DJEN ↗</a></article>
+      </div>
+    </section>
+    <section id="conhecimento" hidden>
+      <h1>Conhecimento revisado</h1>
+      <p>Notas com referência direta ao dispositivo legal. Abra o artigo para conferir a redação e a vigência.</p>
+      <div id="notas"></div>
+    </section>
+    <section id="minuta" hidden>
+      <h1>Revisar um trecho</h1>
+      <p>Cole um trecho para recuperar notas da CLT. A busca acontece no navegador.</p>
+      <form id="form-minuta">
+        <label for="trecho">Trecho da minuta</label>
+        <textarea id="trecho" rows="5" required maxlength="5000"></textarea>
+        <button>Localizar referências</button>
+      </form>
+      <div id="referencias" aria-live="polite"></div>
+    </section>
+    <section id="rag" hidden>
+      <h1>Como a IA consulta fontes</h1>
+      <p>RAG é a geração de respostas com referências recuperadas de um acervo.</p>
+      <ol class="fluxo">
+        <li><strong>Extrair</strong><span>Ler o documento e manter o artigo, a página ou as linhas de origem.</span></li>
+        <li><strong>Recuperar</strong><span>Buscar os trechos pertinentes antes de montar o contexto do modelo.</span></li>
+        <li><strong>Sintetizar</strong><span>Um modelo local, como o Ollama, pode redigir a partir dos trechos.</span></li>
+        <li><strong>Conferir</strong><span>Abrir as fontes e checar se elas sustentam cada afirmação.</span></li>
+      </ol>
+      <article><h2>Veja o contexto recuperado</h2><p>Esta prévia mostra a etapa de busca do RAG. A aplicação pública executa a recuperação de notas no navegador.</p>
+      <form class="busca" id="form-rag">
+        <label class="sr" for="pergunta">Questão para recuperar fontes</label>
+        <input id="pergunta" type="search" value="Como se calcula a hora noturna?" required maxlength="500">
+        <button>Recuperar fontes</button>
+      </form>
+      <div id="contexto" aria-live="polite"></div></article>
+      <a href="https://github.com/johnzerola/biblioteca-trabalhista/blob/main/docs/arquitetura.md">Arquitetura e integração com Ollama ↗</a>
+    </section>
+  </main>
+</body>
+</html>
+
+    </section>
+  </main>
+</body>
+</html>

@@ -45,3 +45,9 @@ flowchart LR
 - [Acesso à API pública do DataJud](https://datajud-wiki.cnj.jus.br/api-publica/acesso/)
 - [Portal de Comunicações Processuais](https://comunica.pje.jus.br/)
 - [Índice de precedentes qualificados do TST](https://www.tst.jus.br/indice-tematico-precedentes-qualificados-tst)
+
+## IA e RAG no painel público
+
+O painel estático demonstra a recuperação em um conjunto de notas da CLT. A comparação de termos roda no navegador. O núcleo Python oferece SQLite FTS5 para recuperar trechos do acervo local com arquivo e localizador.
+
+Para adicionar geração local, a aplicação pode enviar a pergunta e os trechos recuperados à [API de geração do Ollama](https://docs.ollama.com/api/generate). A resposta precisa apontar para as fontes retornadas, que podem ser abertas para conferência. A edição hospedada oferece a etapa de recuperação e os links às fontes. Atualizar o índice muda o contexto disponível. O treinamento ajustaria os parâmetros do modelo e exigiria um fluxo próprio.

@@ -1,6 +1,19 @@
 # Mapa das abas
 
-As seis telas abaixo descrevem o sistema de referência. A edição executável deste repositório oferece as operações de indexação, consulta e contagem pela CLI.
+## Painel público
+
+| Aba | Função | Captura |
+| --- | --- | --- |
+| Consultar fontes | Busca notas da CLT por tema ou artigo e abre a fonte oficial. | [Consulta](screenshots/consulta.png) |
+| Biblioteca e ingestão | Lista o acervo de exemplo e orienta a indexação de arquivos no computador. | [Biblioteca](screenshots/biblioteca.png) |
+| TRT e TST | Abre o portal do TRT5, o índice temático do TST e o DJEN. | [Tribunais](screenshots/tribunais.png) |
+| Conhecimento revisado | Reúne notas em linguagem direta, com links aos artigos da CLT. | [Conhecimento](screenshots/conhecimento.png) |
+| Revisar minuta | Recupera referências a partir de um trecho colado no navegador. | [Revisão](screenshots/minuta.png) |
+| IA e RAG | Explica o fluxo e permite testar a recuperação das fontes que comporiam o contexto da IA. | [IA e RAG](screenshots/ia-rag.png) |
+
+## Sistema de referência
+
+A CLI executável deste repositório oferece indexação, consulta e contagem. As operações abaixo descrevem a arquitetura de referência para ampliar a biblioteca local.
 
 | Aba | O que entra | O que a tela faz | O que conferir |
 | --- | --- | --- | --- |

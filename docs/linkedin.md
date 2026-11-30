@@ -7,3 +7,5 @@ Publiquei a Biblioteca Trabalhista, um projeto em Python para indexar documentos
 O repositório também traz um making of, um mapa das seis abas do sistema de referência e exercícios para quem quer entender ou ampliar o código. A contribuição que mais me interessa é melhorar a qualidade das citações e facilitar a conferência das fontes.
 
 Repositório público: https://github.com/johnzerola/biblioteca-trabalhista
+
+Demonstração aberta: https://johnzerola.github.io/biblioteca-trabalhista/
