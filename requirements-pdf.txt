@@ -1,0 +1,2 @@
+# Dependência opcional para extrair PDFs com camada de texto
+pypdf>=5,<7
